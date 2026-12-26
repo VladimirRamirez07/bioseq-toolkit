@@ -31,6 +31,8 @@ class Record:
 
 def parse_fasta(text: str) -> list[Record]:
     """Parse FASTA text into records, raising FastaError on malformed input."""
+    if text.startswith("\ufeff"):
+        text = text[1:]
     records: list[Record] = []
     current_id: str | None = None
     current_description = ""
@@ -83,8 +85,8 @@ def format_fasta(records: list[Record], line_width: int = 60) -> str:
 
 
 def read_fasta(path: str) -> list[Record]:
-    """Read and parse a FASTA file."""
-    with open(path, encoding="utf-8") as handle:
+    """Read and parse a FASTA file (tolerates a UTF-8 BOM)."""
+    with open(path, encoding="utf-8-sig") as handle:
         return parse_fasta(handle.read())
 
 

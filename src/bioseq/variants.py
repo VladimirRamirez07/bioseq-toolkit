@@ -38,6 +38,8 @@ class Variant:
 
 def parse_variants(text: str, delimiter: str = ",") -> list[Variant]:
     """Parse a CSV variant table, validating each row."""
+    if text.startswith("\ufeff"):
+        text = text[1:]
     reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
     if reader.fieldnames is None:
         return []
@@ -80,8 +82,8 @@ def parse_variants(text: str, delimiter: str = ",") -> list[Variant]:
 
 
 def read_variants(path: str, delimiter: str = ",") -> list[Variant]:
-    """Read and parse a variant table from a CSV file."""
-    with open(path, encoding="utf-8") as handle:
+    """Read and parse a variant table from a CSV file (tolerates a UTF-8 BOM)."""
+    with open(path, encoding="utf-8-sig") as handle:
         return parse_variants(handle.read(), delimiter=delimiter)
 
 

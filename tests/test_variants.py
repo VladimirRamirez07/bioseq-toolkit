@@ -81,3 +81,9 @@ def test_file_io(tmp_path) -> None:
     path.write_text(CSV, encoding="utf-8")
     variants = read_variants(str(path))
     assert len(variants) == 5
+
+
+def test_parse_tolerates_utf8_bom() -> None:
+    variants = parse_variants("\ufeffchrom,pos,ref,alt\nchr1,1,A,G\n")
+    assert variants[0].chrom == "chr1"
+    assert variants[0].pos == 1
