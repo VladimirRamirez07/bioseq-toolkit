@@ -1,32 +1,47 @@
 # bioseq-toolkit
 
-A command-line toolkit, written from scratch in pure Python, to clean FASTA/CSV
-files, compute sequence and variant statistics, and generate reproducible
-reports. Built with a clean software development lifecycle: tested increments,
-continuous integration and a documented roadmap.
+[![CI](https://github.com/VladimirRamirez07/bioseq-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/VladimirRamirez07/bioseq-toolkit/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Dependencies](https://img.shields.io/badge/runtime%20dependencies-none-success)](pyproject.toml)
+[![Lint: ruff](https://img.shields.io/badge/lint-ruff-261230)](https://github.com/astral-sh/ruff)
 
-The emphasis is on robust data handling: parsers that validate their input and
-fail with clear, line-numbered errors on malformed files, deterministic
-statistics, and reports that are byte-for-byte reproducible from the same input.
-No third-party runtime dependencies.
+A command-line toolkit for bioinformatics data, written from scratch in pure
+Python. It cleans FASTA/CSV files, computes sequence and variant statistics, and
+generates reproducible reports.
+
+The focus is engineering quality, not breadth: parsers that validate their input
+and fail with clear, line-numbered errors; deterministic statistics; reports that
+are byte-for-byte reproducible from the same input; and a test suite covering the
+happy paths and the edge cases. No third-party runtime dependencies.
+
+## Highlights
+
+- Robust parsing: FASTA and CSV parsers that reject malformed input with precise,
+  line-numbered messages instead of producing silent garbage (including tolerance
+  for a UTF-8 BOM, a common Windows gotcha).
+- Deterministic and reproducible: no timestamps or randomness, so the same input
+  always yields identical JSON output.
+- Zero runtime dependencies: pure standard library; installs and runs anywhere
+  Python 3.10+ does.
+- Tested and linted: 64 unit tests, ruff-clean, with continuous integration on
+  every push.
 
 ## What it does
 
 - Parse and write FASTA, handling multi-line sequences and malformed input.
 - Sequence statistics: length, base composition, GC content, N count, N50.
-- Parse and validate variant tables (CSV), classifying SNP / insertion /
-  deletion / MNV and transitions vs transversions.
+- Parse and validate variant tables (CSV), classifying variants as SNP,
+  insertion, deletion or MNV, and SNPs as transitions or transversions.
 - Variant statistics: counts by type, transition/transversion (Ti/Tv) ratio,
   allele frequencies.
 - Clean FASTA: normalize, drop or flag invalid records, deduplicate, and report
   exactly what changed.
 - Reports in deterministic JSON or Markdown.
 
-## Requirements
+## Installation
 
-- Python 3.10 or newer (no runtime dependencies)
-
-## Getting started
+Requires Python 3.10 or newer (no runtime dependencies).
 
     pip install -e ".[dev]"
 
@@ -73,6 +88,15 @@ tab-separated variant files, pass `--delimiter "\t"`.
     | Variants with frequency | 5 |
     | Mean allele frequency | 0.162 |
 
+    ## Variant types
+
+    | Type | Count |
+    | --- | --- |
+    | SNP | 3 |
+    | Insertion | 1 |
+    | Deletion | 1 |
+    | MNV | 0 |
+
 ## Project structure
 
     src/bioseq/
@@ -87,9 +111,22 @@ tab-separated variant files, pass `--delimiter "\t"`.
 
 ## Development
 
-    pytest               # run the test suite (62 tests)
+    pytest               # run the test suite (64 tests)
     ruff check .         # lint
     ruff format .        # format
+
+Continuous integration runs the linter, a format check and the full test suite on
+Python 3.12 for every push and pull request (see `.github/workflows/ci.yml`).
+
+## Design notes
+
+- The toolkit is organized as small, single-responsibility modules so each piece
+  (parsing, statistics, cleaning, reporting) can be read, tested and reused on its
+  own.
+- Statistics are computed from aggregate base counts rather than by rebuilding
+  large intermediate strings, so summaries scale to many sequences.
+- GC content is measured over the A/C/G/T bases only, so unknown bases (N) never
+  distort it.
 
 ## License
 
