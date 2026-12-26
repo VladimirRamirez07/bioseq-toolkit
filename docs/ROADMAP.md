@@ -17,4 +17,4 @@ through a pull request. There are no third-party runtime dependencies.
 - [ ] Phase 5 - Cleaning: normalize and validate FASTA input, drop or flag bad
       records, and report what changed.
 - [ ] Phase 6 - Reports: reproducible Markdown and JSON reports from the statistics.
-- [ ] Phase 7 - Polish: CLI (stats / clean / report), documentation and examples.
+- [x] Phase 7 - Polish: CLI (stats / clean / report), documentation and examples.
