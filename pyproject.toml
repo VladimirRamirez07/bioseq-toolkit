@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bioseq-toolkit"
+version = "0.1.0"
+description = "A command-line toolkit to clean FASTA/CSV files, compute sequence and variant statistics, and generate reproducible reports"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[project.scripts]
+bioseq = "bioseq.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bioseq"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
