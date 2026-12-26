@@ -67,3 +67,9 @@ def test_file_io_round_trip(tmp_path) -> None:
     path = tmp_path / "seqs.fasta"
     write_fasta(records, str(path))
     assert read_fasta(str(path)) == records
+
+
+def test_parse_tolerates_utf8_bom() -> None:
+    records = parse_fasta("\ufeff>s\nACGT\n")
+    assert records[0].id == "s"
+    assert records[0].sequence == "ACGT"
